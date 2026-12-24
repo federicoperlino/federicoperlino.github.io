@@ -10,7 +10,7 @@ window.SITE = {
       "F. L. Perlino",
       "F. Perlino"
     ],
-    "email": "f.perlino@gmail.com",
+    "email": "federico.perlino@warwick.ac.uk",
     "cv": ""
   },
   "news": [
