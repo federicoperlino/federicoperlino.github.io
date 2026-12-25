@@ -286,7 +286,7 @@
     if (still.matches || fixed !== null) freeze(fixed !== null ? +fixed : T_END);
     const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; visible && !document.hidden ? run() : stop(); }); io.observe(el);
     const vis = () => (document.hidden || !visible ? stop() : run()); document.addEventListener('visibilitychange', vis);
-    const ro = new ResizeObserver(() => { const w = el.clientWidth; if (w && Math.abs(w - W) > 1) { layout(); if (!raf) draw(); } }); ro.observe(el);
+    const ro = new ResizeObserver(() => requestAnimationFrame(() => { const w = el.clientWidth; if (w && Math.abs(w - W) > 1) { layout(); if (!raf) draw(); } })); ro.observe(el);
     const mo = new MutationObserver(() => { LK = LOOKS[scheme()]; sprites = {}; if (!raf) draw(); }); mo.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
     return {destroy() { stop(); io.disconnect(); ro.disconnect(); mo.disconnect(); document.removeEventListener('visibilitychange', vis); cv.remove(); }};
   }
@@ -350,7 +350,7 @@
     seek(fixed !== null ? Math.min(NFR, +fixed) : still.matches ? NFR : 0);
     let started = fixed !== null || still.matches;
     const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!started) { started = true; play(); } } else if (raf) pause(); }, {threshold: .35}); io.observe(el);
-    const ro = new ResizeObserver(() => { sc.forEach(s => s.layout()); chart(); sync(); }); ro.observe(el);
+    const ro = new ResizeObserver(() => requestAnimationFrame(() => { sc.forEach(s => s.layout()); chart(); sync(); })); ro.observe(el);
     return {destroy() { pause(); io.disconnect(); ro.disconnect(); sc.forEach(s => s.destroy()); el.innerHTML = ''; }};
   }
 

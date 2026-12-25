@@ -201,7 +201,7 @@
 
   /* The thread in the fold of each poem: it leaves the fold at every verse, as far as the verse is long,
      and returns to it between stanzas. It is redrawn whenever the poem reflows. ------------------------- */
-  const threadWatch = 'ResizeObserver' in window ? new ResizeObserver(entries => entries.forEach(e => drawThread(e.target))) : null;
+  const threadWatch = 'ResizeObserver' in window ? new ResizeObserver(entries => requestAnimationFrame(() => entries.forEach(e => drawThread(e.target)))) : null;
   function drawThread(leaf) {
     const svg = $('.leaf-thread', leaf), poem = $('.poem', leaf), path = $('.leaf-line', leaf);
     if (!svg || !poem || !path) return;
@@ -262,7 +262,7 @@
   $$('[data-person="email"]', root).forEach(a => {
     a.href = `mailto:${P.email}`;
   });
-  $$('[data-person="cv"]', root).forEach(a => { a.hidden = !P.cv; if (P.cv) a.href = P.cv; });
+  $$('[data-person="cv"]', root).forEach(a => { a.hidden = !P.cv; const li = a.closest('.contact-icons li'); if (li) li.hidden = !P.cv; if (P.cv) a.href = P.cv; });
   $$('[data-year]', root).forEach(el => { el.textContent = new Date().getFullYear(); });
 
   $$('[data-group-years]', root).forEach(relabel);
